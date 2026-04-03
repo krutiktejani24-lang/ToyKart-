@@ -2,13 +2,6 @@ pipeline {
     agent any
 
     stages {
-
-        stage('Clone Code') {
-            steps {
-                git 'https://github.com/YOUR_USERNAME/YOUR_REPO.git'
-            }
-        }
-
         stage('Build Docker Images') {
             steps {
                 sh 'docker-compose down'
@@ -20,15 +13,6 @@ pipeline {
             steps {
                 sh 'docker ps'
             }
-        }
-    }
-
-    post {
-        success {
-            echo '✅ Deployment Successful!'
-        }
-        failure {
-            echo '❌ Deployment Failed!'
         }
     }
 }
