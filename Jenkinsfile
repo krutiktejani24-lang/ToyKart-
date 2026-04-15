@@ -4,14 +4,14 @@ pipeline {
     stages {
         stage('Build Docker Images') {
             steps {
-                sh 'docker compose down'
-                sh 'docker compose up --build -d'
+                sh '/usr/local/bin/docker compose down'
+                sh '/usr/local/bin/docker compose up --build -d'
             }
         }
 
         stage('Check Running Containers') {
             steps {
-                sh 'docker ps'
+                sh '/usr/local/bin/docker ps'
             }
         }
     }
